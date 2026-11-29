@@ -7,7 +7,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { verify, clean, slug } from "./verify.mjs";
 
 const REPO = process.env.GITHUB_REPOSITORY || "ultrastable/open-questions", TOKEN = process.env.GITHUB_TOKEN || "";
-const MODEL = process.env.MODEL || "openai/gpt-4o-mini", TRIES = Number(process.env.TRIES || 2);
+// THROUGHPUT-1 (2026-11-29): 2 tries a run left base-rates with 11 queue issues past 48 h; the 8-min job fits 6 (the keyless route needs 46 s between calls).
+const MODEL = process.env.MODEL || "openai/gpt-4o-mini", TRIES = Number(process.env.TRIES || 6);
 const UA = "open-questions-loop (https://github.com/" + REPO + ")";
 const gh = async (path, init = {}) => {
   const r = await fetch("https://api.github.com" + path, { ...init, headers: { authorization: "Bearer " + TOKEN, accept: "application/vnd.github+json", "user-agent": UA, ...(init.headers || {}) } });
