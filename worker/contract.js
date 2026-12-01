@@ -22,5 +22,7 @@ export const SPEC = {
     { id: "entries", text: "Nothing is published here without a cited, graded source; the published list is served as data and says why when it is empty.", page: "/", api: "/api/entries.json" },
     { id: "graph", text: "Every published entry and each of its sources is a node in one graph, built from the same list.", page: "/", api: "/api/graph" },
   ],
-  internal: [],
+  internal: [
+    { path: "/api/outcomes", why: "COVERAGE-1: machine feed of this app's goal metrics for the platform's managers; each value is also shown on the home page or its own endpoint" },
+  ],
 };

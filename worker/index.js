@@ -80,6 +80,11 @@ export async function handle(request, env = {}, now = Date.now()) {
     try { const rows = await beats(env); return json({ every_hours: BEAT_HOURS, count: rows.length, beats: rows.map(b => ({ at: new Date(b.at).toISOString(), entries: b.entries, note: b.note })), ...(env.DB ? {} : { why: "no database bound" }) }); }
     catch (e) { return json({ every_hours: BEAT_HOURS, count: 0, beats: [], why: "the beat ledger could not be read" }); }
   }
+  if (p === "/api/outcomes") {  // COVERAGE-1: the goals the platform's managers read, computed per request
+    let beatsN = 0; try { beatsN = (await beats(env)).length; } catch (e) { beatsN = 0; }
+    const metrics = [{ id: "entries", value: ENTRIES.length, direction: "up", unit: "published entries" }, { id: "beats", value: beatsN, direction: "up", unit: "recorded beats" }];
+    return json({ ok: true, metrics });
+  }
   if (p === "/api/entries.json") return json({ count: ENTRIES.length, entries: ENTRIES, ...(ENTRIES.length ? {} : { why: EMPTY_WHY }) });
   if (p === "/api/graph") return json(graph());
   if (p === "/social-queue.json") {
