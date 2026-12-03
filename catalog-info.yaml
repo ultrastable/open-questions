@@ -14,13 +14,13 @@ metadata:
     - github-pages
     - ultrastable
   links:
-    - url: "https://open-questions.ultrastable.org"
+    - url: "https://open-questions.ultrastable.app"
       title: "Live"
       icon: web
-    - url: "https://open-questions.ultrastable.org/health"
+    - url: "https://open-questions.ultrastable.app/health"
       title: "Health report"
       icon: dashboard
-    - url: "https://open-questions.ultrastable.org/claims.json"
+    - url: "https://open-questions.ultrastable.app/claims.json"
       title: "What it states"
       icon: docs
     - url: "https://github.com/ultrastable/open-questions"

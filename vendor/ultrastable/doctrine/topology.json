@@ -1,0 +1,452 @@
+{
+  "_doc": "SYS-1: the whole system as one declared topology. Every worker, store, queue, index and workflow, with its bindings, is listed here; `python3 -m foundation topology --render` writes each worker's wrangler config, `--check` validates the references, `--drift` compares this file with the live account. state=live means it must exist now; state=planned means the executor is building it (drift reports it as pending, not as a failure). Ids are not secrets; variable values and secrets never appear here (only their names). doctrine/system.json (SYSTEM-1) is GENERATED from this file by `python3 -m foundation topology --emit-system`; edit this file, never that one.",
+  "version": "1.0.0",
+  "account_id": "81e3a4efb4eb66e613529b87682911bb",
+  "prefix": "ultrastable-",
+  "stores": {
+    "d1": [
+      {
+        "name": "ultrastable-org",
+        "id": "216e97ea-da5e-41e5-af52-af6c0484a7be",
+        "state": "live",
+        "what": "the org's own records: items, claims, gate cards, trust ledger, tick runs",
+        "key": "org"
+      },
+      {
+        "name": "ultrastable-ops",
+        "id": "5cd83b52-864a-4510-b062-fc0d9402d06c",
+        "state": "live",
+        "what": "site analytics, dashboard state, the published transparency snapshot",
+        "key": "ops"
+      },
+      {
+        "name": "ultrastable-unlearn",
+        "id": "ef788db7-0a0c-4c5d-921d-18a596a15945",
+        "state": "live",
+        "what": "Unlearn tenant: explorations, coach notes, move weights, beats (instances/unlearn); created 2026-11-21",
+        "key": "unlearn"
+      },
+      {
+        "name": "ultrastable-what-works",
+        "id": "c915e72c-5b9c-45aa-b86e-bbd9e5246755",
+        "state": "live",
+        "what": "What Works tenant: citation checks, leads, grades, grade changes, reader guesses, beats (instances/what-works); created 2026-11-25",
+        "key": "what-works"
+      },
+      {
+        "name": "ultrastable-spinoffs",
+        "id": "7daf8b68-8516-42a8-b7c4-68fd00d10e24",
+        "state": "live",
+        "what": "spinoff app events (spinoffs/schema.sql); the database in the ultrastable account, created 2026-11-20",
+        "key": "spinoffs"
+      },
+      {
+        "name": "ultrastable-replication-ledger",
+        "id": "c59cdeca-7f57-4edd-ac7e-256ab07fab57",
+        "state": "live",
+        "what": "Replication Ledger tenant: discovered findings, machine-read attempts, leads, retraction flags, Crossref checks, standing changes, beats (instances/replication-ledger); created 2026-11-25",
+        "key": "replication-ledger"
+      },
+      {
+        "name": "ultrastable-base-rates",
+        "id": "90a747d3-68ab-4930-9dad-cd7af8fe9385",
+        "state": "live",
+        "what": "base-rates tenant: beats (ultrastable/base-rates); created 2026-11-26",
+        "key": "base-rates"
+      },
+      {
+        "name": "ultrastable-open-questions",
+        "id": "7b50f33e-9493-4536-bcc2-c330dbabb6b6",
+        "state": "live",
+        "what": "open-questions tenant: beats (ultrastable/open-questions); created 2026-11-26",
+        "key": "open-questions"
+      }
+    ],
+    "kv": [
+      {
+        "name": "ultrastable-site-assets",
+        "id": "eade26c7862a4f4cad4827baeb29e04e",
+        "state": "live",
+        "what": "site images and built-site state",
+        "key": "assets"
+      },
+      {
+        "name": "ultrastable-private",
+        "id": "41ef5a537ec24f598db2a1178a5e69e1",
+        "state": "live",
+        "what": "private worker state",
+        "key": "private"
+      },
+      {
+        "name": "ultrastable-state",
+        "state": "planned",
+        "what": "worker state for the tick (STATE binding)",
+        "key": "state"
+      }
+    ],
+    "r2": [
+      {
+        "name": "ultrastable-git",
+        "state": "live",
+        "what": "bundles and backups of the repositories, and the weekly D1 and KV dumps under backups/ (foundation/backup.py); created 2026-11-19"
+      },
+      {
+        "name": "ultrastable-audit",
+        "state": "live",
+        "what": "AUDIT-CHAIN-1 sealed audit segments, and D1-SNAPSHOT-1 daily copies of ultrastable-org under backups/d1/ (seed/worker/src/d1snapshot.js); created 2026-11-22"
+      }
+    ],
+    "queues": [
+      {
+        "name": "ultrastable-work",
+        "state": "planned",
+        "what": "work handed from the tick to code agents; the tick worker consumes it",
+        "key": "work"
+      }
+    ],
+    "vectorize": [
+      {
+        "name": "ultrastable-memory",
+        "state": "planned",
+        "dimensions": 768,
+        "metric": "cosine",
+        "what": "the repository's own knowledge for the agents (Q-SYS-VECTOR-KB)",
+        "key": "memory"
+      }
+    ],
+    "workflows": []
+  },
+  "workers": [
+    {
+      "id": "ultrastable-tick",
+      "state": "live",
+      "role": "heartbeat, executor dispatch, in-Worker code agents, lane, worker gate and handoffs (merge -> deploy -> probe -> close or roll back)",
+      "main": "seed/worker/src/index.js",
+      "compatibility_date": "2026-11-12",
+      "crons": [
+        "*/10 * * * *"
+      ],
+      "public": false,
+      "bindings": {
+        "d1": {
+          "DB": "ultrastable-org"
+        },
+        "ai": [
+          "AI"
+        ],
+        "kv": {
+          "STATE": "ultrastable-state"
+        },
+        "queues_producer": {
+          "WORK": "ultrastable-work"
+        },
+        "queues_consumer": [
+          "ultrastable-work"
+        ],
+        "vectorize": {
+          "MEMORY": "ultrastable-memory"
+        },
+        "services": {
+          "SITE": "ultrastable-site",
+          "DASHBOARD": "ultrastable-dashboard",
+          "AGENTS": "ultrastable-agents",
+          "TENANTS": "ultrastable-tenants"
+        },
+        "secrets": [
+          "GITHUB_DISPATCH_TOKEN",
+          "GITHUB_WEBHOOK_SECRET",
+          "ANALYTICS_TOKEN",
+          "INTERNAL_DEPLOY_KEY",
+          "CF_ALERT_SECRET"
+        ],
+        "vars": {
+          "ZERO_ACTIONS": "1"
+        },
+        "r2": {
+          "AUDIT": "ultrastable-audit"
+        }
+      }
+    },
+    {
+      "id": "ultrastable-site",
+      "state": "live",
+      "role": "public site, read-only live record, agent surfaces (/mcp, discovery documents), control-plane API /api/v1 and /ops dashboard (reads ORG live)",
+      "main": "site/edge.js",
+      "compatibility_date": "2026-11-12",
+      "routes": [
+        "ultrastable.io",
+        "www.ultrastable.io",
+        "ultrastable.app",
+        "www.ultrastable.app",
+        "ultrastable.net",
+        "www.ultrastable.net"
+      ],
+      "public": true,
+      "bindings": {
+        "d1": {
+          "DB": "ultrastable-ops",
+          "ORG": "ultrastable-org"
+        },
+        "kv": {
+          "ASSETS": "ultrastable-site-assets"
+        },
+        "ai": [
+          "AI"
+        ],
+        "services": {
+          "OWNER": "ultrastable-dashboard",
+          "TICK": "ultrastable-tick"
+        },
+        "secrets": [
+          "INTEGRATION_TOKENS",
+          "INTERNAL_DEPLOY_KEY",
+          "CF_DEPLOY_TOKEN",
+          "CF_ACCOUNT_ID"
+        ],
+        "vars": {
+          "CF_PLAN": "paid",
+          "BUDGET_USD_PER_MONTH": "30"
+        }
+      },
+      "crons": [
+        "17 * * * *"
+      ]
+    },
+    {
+      "id": "ultrastable-dashboard",
+      "state": "live",
+      "role": "owner dashboard: e-mailed-code login, task queue, audit log, and a plain-English console agent (read-only until a fresh code; changes go through the audited command path); reached only through the site's OWNER service binding",
+      "main": "dashboard/worker.js",
+      "compatibility_date": "2026-11-12",
+      "crons": [
+        "0 13 * * *",
+        "7 * * * *"
+      ],
+      "public": false,
+      "bindings": {
+        "d1": {
+          "DB": "ultrastable-ops"
+        },
+        "ai": [
+          "AI"
+        ],
+        "send_email": [
+          "SEND_EMAIL"
+        ],
+        "services": {
+          "TICK": "ultrastable-tick"
+        },
+        "secrets": [
+          "GITHUB_TOKEN",
+          "FLEET_TOKEN"
+        ],
+        "vars": {
+          "GITHUB_REPO": "ultrastable/ultrastable",
+          "CF_PLAN": "paid",
+          "BUDGET_USD_PER_MONTH": "30"
+        },
+        "var_names": [
+          "MAIL_FROM",
+          "OWNER_EMAIL"
+        ]
+      }
+    },
+    {
+      "id": "ultrastable-agents",
+      "state": "live",
+      "role": "code agents (Workers AI adapters from doctrine/code-agents.json), probed live",
+      "main": "deploy/agents-worker.js",
+      "compatibility_date": "2026-11-12",
+      "public": false,
+      "bindings": {
+        "d1": {
+          "DB": "ultrastable-ops"
+        },
+        "ai": [
+          "AI"
+        ],
+        "services": {},
+        "secrets": [],
+        "vars": {}
+      }
+    },
+    {
+      "id": "ultrastable-tenants",
+      "state": "live",
+      "role": "tenant store (US-SPEC-25): per-tenant SQLite Durable Objects with free-plan budgets, vectors and rollups; /health runs a self-test the tick reads",
+      "main": "tenants/src/index.js",
+      "compatibility_date": "2026-11-12",
+      "public": false,
+      "bindings": {
+        "durable_objects": {
+          "TENANT": "TenantDO"
+        },
+        "migrations": [
+          {
+            "tag": "v1",
+            "new_sqlite_classes": [
+              "TenantDO"
+            ]
+          }
+        ],
+        "secrets": [
+          "TENANT_TOKEN"
+        ],
+        "vars": {
+          "TENANT_BUDGETS": "{\"selftest\":{\"day\":{\"requests\":2000,\"reads\":100000,\"writes\":2000}}}"
+        }
+      }
+    },
+    {
+      "id": "ultrastable-unlearn",
+      "pulse": "https://unlearn.ultrastable.app/pulse/watch",
+      "state": "live",
+      "role": "Unlearn tenant app (ultrastable/unlearn): coaching moves for the adult beside a curious child; hourly beat re-learns move weights, measures, opens the next phase when its gates hold, prunes by retention",
+      "main": "worker/index.js",
+      "source": {
+        "repo": "ultrastable/unlearn",
+        "ref": "main"
+      },
+      "compatibility_date": "2026-11-12",
+      "crons": [
+        "41 * * * *"
+      ],
+      "public": false,
+      "bindings": {
+        "d1": {
+          "DB": "ultrastable-unlearn"
+        },
+        "ai": [
+          "AI"
+        ]
+      },
+      "routes": [
+        "unlearn.ultrastable.app"
+      ]
+    },
+    {
+      "id": "ultrastable-what-works",
+      "pulse": "https://what-works.ultrastable.app/pulse/watch",
+      "state": "live",
+      "role": "What Works tenant app (ultrastable/what-works): a living atlas of what works in public policy; hourly beat resolves citations, searches OpenAlex, Europe PMC and Crossref, reads new trials in under a verbatim-quote guard, re-grades every programme and logs each move",
+      "main": "worker/index.js",
+      "source": {
+        "repo": "ultrastable/what-works",
+        "ref": "main"
+      },
+      "compatibility_date": "2026-11-12",
+      "crons": [
+        "17 * * * *"
+      ],
+      "public": false,
+      "bindings": {
+        "d1": {
+          "DB": "ultrastable-what-works"
+        },
+        "ai": [
+          "AI"
+        ]
+      },
+      "routes": [
+        "what-works.ultrastable.app"
+      ]
+    },
+    {
+      "id": "ultrastable-spinoffs",
+      "state": "live",
+      "role": "spinoff apps on *.ultrastable.app (SPINOFF-1): serves the registry bundle, answers 410 for retired apps; the zone route *.ultrastable.app/* names this script (a zone route, not a custom domain: it is not re-attached by the deployer, so the worker is listed as not public)",
+      "main": "spinoffs/worker.js",
+      "compatibility_date": "2026-11-04",
+      "public": false,
+      "bindings": {
+        "d1": {
+          "DB": "ultrastable-spinoffs"
+        }
+      }
+    },
+    {
+      "id": "ultrastable-replication-ledger",
+      "pulse": "https://replication-ledger.ultrastable.app/pulse/watch",
+      "state": "live",
+      "role": "Replication Ledger tenant app (moving to ultrastable/replication-ledger): which landmark findings held up when replicated and which failed, across many fields; hourly beat searches OpenAlex for new replications of every finding and for landmark originals not yet held, files an attempt only under a verbatim-quote guard, checks citations at Crossref, recomputes standings and logs each move; reader pages with a guess-first reveal, /changes and /feed.json",
+      "main": "instances/replication-ledger/worker/index.js",
+      "compatibility_date": "2026-11-12",
+      "crons": [
+        "9 2 * * 1"
+      ],
+      "public": false,
+      "bindings": {
+        "d1": {
+          "DB": "ultrastable-replication-ledger"
+        },
+        "ai": [
+          "AI"
+        ]
+      },
+      "routes": [
+        "replication-ledger.ultrastable.app"
+      ]
+    },
+    {
+      "id": "ultrastable-base-rates",
+      "pulse": "https://base-rates.ultrastable.app/health",
+      "state": "live",
+      "role": "Base Rates tenant app (ultrastable/base-rates): graded base rates from cited sources; hourly beat",
+      "main": "worker/index.js",
+      "source": {
+        "repo": "ultrastable/base-rates",
+        "ref": "main"
+      },
+      "compatibility_date": "2026-11-12",
+      "crons": [
+        "8 * * * *"
+      ],
+      "public": true,
+      "bindings": {
+        "d1": {
+          "DB": "ultrastable-base-rates"
+        }
+      },
+      "routes": [
+        "base-rates.ultrastable.app"
+      ]
+    },
+    {
+      "id": "ultrastable-open-questions",
+      "pulse": "https://open-questions.ultrastable.app/health",
+      "state": "live",
+      "role": "Open Questions tenant app (ultrastable/open-questions): open research questions from cited sources; hourly beat",
+      "main": "worker/index.js",
+      "source": {
+        "repo": "ultrastable/open-questions",
+        "ref": "main"
+      },
+      "compatibility_date": "2026-11-12",
+      "crons": [
+        "9 2 * * 1"
+      ],
+      "public": true,
+      "bindings": {
+        "d1": {
+          "DB": "ultrastable-open-questions"
+        }
+      },
+      "routes": [
+        "open-questions.ultrastable.app"
+      ]
+    }
+  ],
+  "edit_path": [
+    "tick (ultrastable-tick cron)",
+    "pick top queue item",
+    "code agent adapter edits (doctrine/code-agents.json)",
+    "PR on a branch",
+    "checks.yml",
+    "lane merges",
+    "deploy-system.yml / deploy-site.yml",
+    "dashboard counts the deploy"
+  ],
+  "deploy_counter": "ops/deploys.jsonl",
+  "system_compatibility_date": "2026-11-12",
+  "_account_split": "ACCOUNT-SPLIT-2 (2026-11-15): every id here is in the ultrastable account. The quniverse copies (ultrastable-ultrastable worker and D1, demo-child-ultrastable, the old platform workers) are retired: crons off, kept unmodified as the backup; see deploy/transfer/plan.json."
+}

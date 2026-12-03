@@ -2,7 +2,7 @@
 publiccodeYmlVersion: "0"
 name: "Open Questions"
 url: "https://github.com/ultrastable/open-questions"
-landingURL: "https://open-questions.ultrastable.org"
+landingURL: "https://open-questions.ultrastable.app"
 platforms:
   - web
 developmentStatus: stable
@@ -26,5 +26,5 @@ description:
       - "A weekly beat watches review and preprint feeds for each question, files new evidence on the entry and moves the lean only when graded evidence moves it, recording why"
       - "Runs as Cloudflare Worker ultrastable-open-questions, deployed from this repository's main by the Ultrastable platform"
       - "Runs as Cloudflare Pages project open-questions, ultrastable/open-questions loop.yml (GitHub Actions to GitHub Pages)"
-      - "Reports its health at https://open-questions.ultrastable.org/health"
-      - "Lists what it states, and the endpoint behind each statement, at https://open-questions.ultrastable.org/claims.json"
+      - "Reports its health at https://open-questions.ultrastable.app/health"
+      - "Lists what it states, and the endpoint behind each statement, at https://open-questions.ultrastable.app/claims.json"

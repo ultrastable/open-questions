@@ -15,7 +15,7 @@
   {"id": "lifecycle", "path": "lifecycle.json", "json": {"slug": "{slug}", "build.paths": "+", "build.tests": "+"}, "why": "SEED-LIFECYCLE-1: the code and tests that make it built, and an answer for every survival class"},
   {"id": "runway", "path": "runway.json", "json": {"target_days": ">=365", "risks": "+"}, "why": "RUNWAY-1: what could stop it within a year, the safeguard and a probe for each"},
   {"id": "package", "path": "package.json", "json": {"type": "module", "private": true, "scripts.test": "~node --test"}, "why": "one test command CI, the platform and any agent run"},
-  {"id": "router", "path": "worker/index.js", "contains": ["vendor/ultrastable/contract.js", "/health"], "why": "FULLSTACK-1: the back end and the public front end are one Worker the platform deploys from main"},
+  {"id": "router", "path": "worker/index.js", "contains": ["vendor/ultrastable/contract.js", "/health", "/api/outcomes"], "why": "FULLSTACK-1: the back end and the public front end are one Worker the platform deploys from main"},
   {"id": "contract", "path": "worker/contract.js", "contains": ["statements"], "why": "FLEET-CONTRACT-1: the one declaration of what the system states"},
   {"id": "contract-test", "path": "worker/contract.test.mjs", "contains": ["verify("], "why": "FLEET-CONTRACT-1: every statement is read both ways against the real router on every change"},
   {"id": "wrangler", "path": "wrangler.jsonc", "contains": ["\"name\": \"{worker}\"", "\"main\": \"worker/index.js\""], "why": "a reference copy of the config the platform deploys, so the Worker's bindings are readable where its code is"},
@@ -56,7 +56,9 @@
    "seed/scripts/surfaces.py": "vendor/ultrastable/tools/surfaces.py",
    "seed/scripts/deprot.py": "vendor/ultrastable/tools/deprot.py",
    "seed/autonomy/repo-conformance.json": "vendor/ultrastable/autonomy/repo-conformance.json",
-   "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json"
+   "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json",
+   "doctrine/tenant-repos.json": "vendor/ultrastable/doctrine/tenant-repos.json",
+   "doctrine/topology.json": "vendor/ultrastable/doctrine/topology.json"
   },
   "rule": "every vendored file lives under `dir`, is listed in VENDORED_FROM with its sha256 and is never edited by hand; a second vendor directory is a defect"
  },

@@ -1,11 +1,13 @@
-ultrastable/ultrastable@a7ed536a8549e45194b750ff77537838cdf0b04c
+ultrastable/ultrastable@92b518285910ded209fceece1880fef688cbadeb
 seed/autonomy/repo-conformance.json -> vendor/ultrastable/autonomy/repo-conformance.json sha256:5e6fca003df948bf3490297863da3e5729e9dfa1606db86c8429f2e5fca44e13
 seed/worker/src/contract.js -> vendor/ultrastable/contract.js sha256:7aa41668f26c4193ce36f6b533e85aae4d9764a35793542cd8dbd6a4dece06bf
+doctrine/tenant-repos.json -> vendor/ultrastable/doctrine/tenant-repos.json sha256:e8805d6dd6fd1fff4dbe6df8675c0b4eaa4a305f04eb7fa807a8ad9483636beb
+doctrine/topology.json -> vendor/ultrastable/doctrine/topology.json sha256:b28a7e2f10b014b0f78dfab4b12b4a6249386f39f7b5927cb0d0600a83f5e5ec
 seed/worker/src/promoqueue.js -> vendor/ultrastable/promoqueue.js sha256:da10b90d8d560a2e9195a4c4c637b7ca8a7ff0c52a3ac7a2a4a29eda864eba89
 seed/standards/system.schema.json -> vendor/ultrastable/standards/system.schema.json sha256:24ef9ba25ab3368af863c3926d0c214c5ee0d5ae3004bfdc241bbeb708efc79a
-doctrine/tenant-standard.json -> vendor/ultrastable/tenant-standard.json sha256:77b9083bc959da37267af4d589296be96d157f911aa5be3b18b7b8a2a20a58db
+doctrine/tenant-standard.json -> vendor/ultrastable/tenant-standard.json sha256:36ea5808249e6b10a4afc333d34e3208484db58c7afc1e7004019e002c233ac7
 seed/scripts/deprot.py -> vendor/ultrastable/tools/deprot.py sha256:913145b57ac061becf4ec1e102da8d6ba87ad5e712a3b42ed80821af5a874fe4
 seed/scripts/repoconform.py -> vendor/ultrastable/tools/repoconform.py sha256:d53f45a65382cd13f65a66d0d30dd5593620abb53c42b35a77aec1b7f91ee563
 seed/scripts/surfaces.py -> vendor/ultrastable/tools/surfaces.py sha256:2795dea09ea4df0bd4d34a1dc854bf267b3b9cde878760d79b48e48fe4330fb1
-foundation/tenantstd.py -> vendor/ultrastable/tools/tenantstd.py sha256:cfd36ace137dcc777edcbcda89e64855090f6afa71a79f7368fb664d0550df46
+foundation/tenantstd.py -> vendor/ultrastable/tools/tenantstd.py sha256:3d9b124723e2aeb550adb614c6eb9e7c741a3d08d65cfe3300079cec6983f22d
 workers/tools/vendor_sync.mjs -> vendor/ultrastable/tools/vendor_sync.mjs sha256:54a852c2f22472be953af15ecae3848b09824dea0f2e025e23f51e9e72d632bb

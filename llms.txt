@@ -6,10 +6,10 @@ A weekly beat watches review and preprint feeds for each question, files new evi
 
 ## Live
 
-- [Open Questions](https://open-questions.ultrastable.org/): the running system
-- [Health report](https://open-questions.ultrastable.org/health): the result of its last tick
-- [Statements](https://open-questions.ultrastable.org/claims.json): what it states, and the endpoint behind each statement
-- [llms.txt](https://open-questions.ultrastable.org/llms.txt): the index the running system serves, with every route it answers
+- [Open Questions](https://open-questions.ultrastable.app/): the running system
+- [Health report](https://open-questions.ultrastable.app/health): the result of its last tick
+- [Statements](https://open-questions.ultrastable.app/claims.json): what it states, and the endpoint behind each statement
+- [llms.txt](https://open-questions.ultrastable.app/llms.txt): the index the running system serves, with every route it answers
 
 ## Start here
 

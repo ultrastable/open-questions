@@ -1,7 +1,7 @@
 {
  "repo": "ultrastable/open-questions",
  "description": "What science honestly does not know yet: the big open questions, where the evidence leans today, and how that lean has moved.",
- "homepage": "https://open-questions.ultrastable.org",
+ "homepage": "https://open-questions.ultrastable.app",
  "topics": [
   "autonomous-system",
   "github-actions",

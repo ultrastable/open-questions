@@ -630,10 +630,30 @@ def _module(path: Path, name: str):
     return m
 
 
+def reconcile_identity(tenant: Path) -> bool:
+    """SELF-COMPLIANCE-1: where a tenant runs is the core registry's word, not the tenant's. The tenant's own daily vendor-sync reads the registry
+    slice the core vendors to vendor/ultrastable/doctrine/ (no credential, nothing pushed into the tenant from outside) and corrects the
+    identity's public_url before the identity files are rendered, so a moved domain reaches a tenant's README and manifest by itself.
+    True when ultrastable.json was changed."""
+    tenant = Path(tenant)
+    vroot, man = tenant / "vendor/ultrastable", tenant / "ultrastable.json"
+    doc = _json(man)
+    ident = (doc or {}).get("identity") if isinstance(doc, dict) else None
+    if not (isinstance(ident, dict) and ident.get("slug") and (vroot / REG).is_file() and (vroot / "doctrine/topology.json").is_file()):
+        return False
+    dep, url = deployment(ident["slug"], vroot)
+    if not dep or ident.get("public_url") == url:
+        return False
+    ident["public_url"] = url
+    man.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return True
+
+
 def render_surfaces(tenant: Path, std: dict | None = None, root: Path | None = None) -> list[str]:
     """Render the identity files from tenant/ultrastable.json with the kit renderer (vendored, else the core's); the paths written."""
     if std is None:
         std, root = locate()
+    reconcile_identity(tenant)
     tool = _tool(tenant, std, root, "renderer")
     if tool is None:
         raise SystemExit(f"tenantstd: no renderer ({(std.get('conformance') or {}).get('renderer', {}).get('tenant')}) in this repository")

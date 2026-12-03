@@ -1,0 +1,299 @@
+{
+ "_doc": "TENANT-REPO-1 (Rowan, 2026-11-22: \"This is an app, a tenant, so it needs its own repo.\"): every tenant app lives in its own repository of the org; this repository keeps only its manifest (IDEA.md, instance.json, lifecycle.json, runway.json, README pointer). Read by foundation/tenantrepos.py (--check in checks) and by .github/workflows/tenant-repos.yml, which creates a missing repository from the tenant's folder with its history. The tenant's Worker is deployed by deploy-ultrastable, which builds it from the tenant repository named as `source` in doctrine/topology.json. TENANT-SANDBOX-1 (Rowan, 2026-11-25: \"All UltraStable deployments shall have their own GitHub repo and shall be sandboxed as tenant apps.\"): every tenant with a worker carries `sandbox` (its own stores named ultrastable-<slug>*, its own secret names, a daily budget whose D1 part is sampled by the tick through instances/ultrastable/cost-budgets.json); `tenantrepos --isolation` is the probe. States planned (manifest only; its repository is created before its first code, by the same workflow) and retired (no live deployment). TENANT-STANDARD-1: a repository's files come from the one scaffold (scaffold/tenant, written by foundation/tenantstd.py when --prepare runs), never from hand-typed blobs here; `vendor` always carries the base files of doctrine/tenant-standard.json and `scaffold` holds a tenant's declared options (beat_hours, noun).",
+ "org": "ultrastable",
+ "tenants": {
+  "practical-solutions": {
+   "repo": "ultrastable/practical-solutions",
+   "state": "own-repo",
+   "why": "created as its own repository from the start",
+   "description": "Practical Solutions: evidence-based solutions to pressing global problems, each with its study and cheapest first test. A system running on Ultrastable.",
+   "frontend": "https://ultrastable.org",
+   "vendor": {
+    "seed/worker/src/knowledge.js": "vendor/seed/knowledge.js",
+    "seed/worker/src/contract.js": "vendor/seed/contract.js"
+   }
+  },
+  "unlearn": {
+   "repo": "ultrastable/unlearn",
+   "state": "moved",
+   "source": "instances/unlearn",
+   "keep_in_core": [
+    "IDEA.md",
+    "instance.json",
+    "lifecycle.json",
+    "runway.json",
+    "README.md"
+   ],
+   "vendor": {
+    "doctrine/models.json": "vendor/ultrastable/models.json",
+    "seed/worker/src/promoqueue.js": "vendor/ultrastable/promoqueue.js",
+    "doctrine/stakeholders.json": "vendor/ultrastable/stakeholders.json",
+    "workers/core/datagraph/index.js": "vendor/ultrastable/datagraph.js",
+    "seed/worker/src/knowledge.js": "vendor/ultrastable/knowledge.js",
+    "seed/worker/src/contract.js": "vendor/ultrastable/contract.js",
+    "doctrine/tenant-standard.json": "vendor/ultrastable/tenant-standard.json",
+    "foundation/tenantstd.py": "vendor/ultrastable/tools/tenantstd.py",
+    "workers/tools/vendor_sync.mjs": "vendor/ultrastable/tools/vendor_sync.mjs",
+    "seed/scripts/repoconform.py": "vendor/ultrastable/tools/repoconform.py",
+    "seed/scripts/surfaces.py": "vendor/ultrastable/tools/surfaces.py",
+    "seed/scripts/deprot.py": "vendor/ultrastable/tools/deprot.py",
+    "seed/autonomy/repo-conformance.json": "vendor/ultrastable/autonomy/repo-conformance.json",
+    "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json",
+    "doctrine/tenant-repos.json": "vendor/ultrastable/doctrine/tenant-repos.json",
+    "doctrine/topology.json": "vendor/ultrastable/doctrine/topology.json"
+   },
+   "worker": "ultrastable-unlearn",
+   "ai": true,
+   "visibility": "public",
+   "description": "Unlearn: popular beliefs and famous findings set against the evidence. A tenant system running on Ultrastable.",
+   "sandbox": {
+    "stores": [
+     "ultrastable-unlearn"
+    ],
+    "secrets": [],
+    "budget": {
+     "requests_per_day": 20000,
+     "d1_reads_per_day": 500000,
+     "ai_neurons_per_day": 2000
+    }
+   }
+  },
+  "what-works": {
+   "repo": "ultrastable/what-works",
+   "state": "moved",
+   "source": "instances/what-works",
+   "keep_in_core": [
+    "IDEA.md",
+    "instance.json",
+    "lifecycle.json",
+    "runway.json",
+    "README.md"
+   ],
+   "vendor": {
+    "doctrine/models.json": "vendor/ultrastable/models.json",
+    "doctrine/stakeholders.json": "vendor/ultrastable/stakeholders.json",
+    "seed/worker/src/promoqueue.js": "vendor/ultrastable/promoqueue.js",
+    "workers/core/datagraph/index.js": "vendor/ultrastable/datagraph.js",
+    "seed/worker/src/contract.js": "vendor/ultrastable/contract.js",
+    "doctrine/tenant-standard.json": "vendor/ultrastable/tenant-standard.json",
+    "foundation/tenantstd.py": "vendor/ultrastable/tools/tenantstd.py",
+    "workers/tools/vendor_sync.mjs": "vendor/ultrastable/tools/vendor_sync.mjs",
+    "workers/core/kgraph/insight.js": "vendor/ultrastable/kgraph.js",
+    "seed/scripts/repoconform.py": "vendor/ultrastable/tools/repoconform.py",
+    "seed/scripts/surfaces.py": "vendor/ultrastable/tools/surfaces.py",
+    "seed/scripts/deprot.py": "vendor/ultrastable/tools/deprot.py",
+    "seed/autonomy/repo-conformance.json": "vendor/ultrastable/autonomy/repo-conformance.json",
+    "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json",
+    "doctrine/tenant-repos.json": "vendor/ultrastable/doctrine/tenant-repos.json",
+    "doctrine/topology.json": "vendor/ultrastable/doctrine/topology.json"
+   },
+   "worker": "ultrastable-what-works",
+   "ai": true,
+   "visibility": "public",
+   "description": "What Works: a living atlas of what works in public policy, every programme graded by its trials and re-graded as evidence lands. A tenant system running on Ultrastable.",
+   "sandbox": {
+    "stores": [
+     "ultrastable-what-works"
+    ],
+    "secrets": [],
+    "budget": {
+     "requests_per_day": 20000,
+     "d1_reads_per_day": 500000,
+     "ai_neurons_per_day": 2000
+    }
+   }
+  },
+  "replication-ledger": {
+   "repo": "ultrastable/replication-ledger",
+   "state": "moving",
+   "source": "instances/replication-ledger",
+   "keep_in_core": [
+    "IDEA.md",
+    "instance.json",
+    "lifecycle.json",
+    "runway.json",
+    "README.md"
+   ],
+   "vendor": {
+    "workers/core/datagraph/index.js": "vendor/ultrastable/datagraph.js",
+    "seed/worker/src/knowledge.js": "worker/vendor/knowledge.js",
+    "seed/worker/src/contract.js": "vendor/ultrastable/contract.js",
+    "seed/worker/src/promoqueue.js": "vendor/ultrastable/promoqueue.js",
+    "doctrine/tenant-standard.json": "vendor/ultrastable/tenant-standard.json",
+    "foundation/tenantstd.py": "vendor/ultrastable/tools/tenantstd.py",
+    "workers/tools/vendor_sync.mjs": "vendor/ultrastable/tools/vendor_sync.mjs",
+    "seed/scripts/repoconform.py": "vendor/ultrastable/tools/repoconform.py",
+    "seed/scripts/surfaces.py": "vendor/ultrastable/tools/surfaces.py",
+    "seed/scripts/deprot.py": "vendor/ultrastable/tools/deprot.py",
+    "seed/autonomy/repo-conformance.json": "vendor/ultrastable/autonomy/repo-conformance.json",
+    "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json",
+    "doctrine/tenant-repos.json": "vendor/ultrastable/doctrine/tenant-repos.json",
+    "doctrine/topology.json": "vendor/ultrastable/doctrine/topology.json"
+   },
+   "worker": "ultrastable-replication-ledger",
+   "ai": false,
+   "visibility": "public",
+   "description": "Replication Ledger: which landmark findings held up and which failed, across many fields, updated as replications publish. A tenant system running on Ultrastable.",
+   "sandbox": {
+    "stores": [
+     "ultrastable-replication-ledger"
+    ],
+    "secrets": [],
+    "budget": {
+     "requests_per_day": 20000,
+     "d1_reads_per_day": 500000,
+     "ai_neurons_per_day": 2000
+    }
+   }
+  },
+  "base-rates": {
+   "repo": "ultrastable/base-rates",
+   "state": "own-repo",
+   "source": "instances/base-rates",
+   "keep_in_core": [
+    "IDEA.md",
+    "instance.json",
+    "lifecycle.json",
+    "runway.json",
+    "README.md"
+   ],
+   "visibility": "public",
+   "description": "Base Rates: a tenant system running on Ultrastable.",
+   "why": "its own repository holds the code and the platform deploys its Worker from main (doctrine/topology.json); live and answering /health, so the row is own-repo (FLOW-AUDIT-1, 2026-11-28: as planned it was outside the deploy watcher and the live Worker lagged main by over a day)",
+   "vendor": {
+    "seed/worker/src/contract.js": "vendor/ultrastable/contract.js",
+    "seed/worker/src/promoqueue.js": "vendor/ultrastable/promoqueue.js",
+    "doctrine/tenant-standard.json": "vendor/ultrastable/tenant-standard.json",
+    "foundation/tenantstd.py": "vendor/ultrastable/tools/tenantstd.py",
+    "workers/tools/vendor_sync.mjs": "vendor/ultrastable/tools/vendor_sync.mjs",
+    "seed/scripts/repoconform.py": "vendor/ultrastable/tools/repoconform.py",
+    "seed/scripts/surfaces.py": "vendor/ultrastable/tools/surfaces.py",
+    "seed/scripts/deprot.py": "vendor/ultrastable/tools/deprot.py",
+    "seed/autonomy/repo-conformance.json": "vendor/ultrastable/autonomy/repo-conformance.json",
+    "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json",
+    "doctrine/tenant-repos.json": "vendor/ultrastable/doctrine/tenant-repos.json",
+    "doctrine/topology.json": "vendor/ultrastable/doctrine/topology.json"
+   },
+   "scaffold": {
+    "beat_hours": 1,
+    "noun": "base rates"
+   },
+   "worker": "ultrastable-base-rates",
+   "sandbox": {
+    "stores": [
+     "ultrastable-base-rates"
+    ],
+    "secrets": [],
+    "budget": {
+     "requests_per_day": 20000,
+     "d1_reads_per_day": 200000,
+     "ai_neurons_per_day": 1
+    }
+   },
+   "gh_only": {
+    "workflow": "loop.yml",
+    "max_gap_hours": 7
+   }
+  },
+  "did-it-work": {
+   "repo": "ultrastable/did-it-work",
+   "state": "planned",
+   "source": "instances/did-it-work",
+   "keep_in_core": [
+    "IDEA.md",
+    "instance.json",
+    "lifecycle.json",
+    "runway.json",
+    "README.md"
+   ],
+   "visibility": "public",
+   "description": "Did It Work: a tenant system running on Ultrastable.",
+   "why": "nothing is deployed; its repository is filled from the one scaffold (TENANT-STANDARD-1: a minimal full-stack Worker with the fleet contract and a clock) and it stays planned until the platform registers and deploys its Worker (Q-SEED-did-it-work)",
+   "vendor": {
+    "seed/worker/src/contract.js": "vendor/ultrastable/contract.js",
+    "seed/worker/src/promoqueue.js": "vendor/ultrastable/promoqueue.js",
+    "doctrine/tenant-standard.json": "vendor/ultrastable/tenant-standard.json",
+    "foundation/tenantstd.py": "vendor/ultrastable/tools/tenantstd.py",
+    "workers/tools/vendor_sync.mjs": "vendor/ultrastable/tools/vendor_sync.mjs",
+    "seed/scripts/repoconform.py": "vendor/ultrastable/tools/repoconform.py",
+    "seed/scripts/surfaces.py": "vendor/ultrastable/tools/surfaces.py",
+    "seed/scripts/deprot.py": "vendor/ultrastable/tools/deprot.py",
+    "seed/autonomy/repo-conformance.json": "vendor/ultrastable/autonomy/repo-conformance.json",
+    "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json",
+    "doctrine/tenant-repos.json": "vendor/ultrastable/doctrine/tenant-repos.json",
+    "doctrine/topology.json": "vendor/ultrastable/doctrine/topology.json"
+   },
+   "scaffold": {
+    "beat_hours": 24,
+    "noun": "cases"
+   }
+  },
+  "open-questions": {
+   "repo": "ultrastable/open-questions",
+   "state": "own-repo",
+   "source": "instances/open-questions",
+   "keep_in_core": [
+    "IDEA.md",
+    "instance.json",
+    "lifecycle.json",
+    "runway.json",
+    "README.md"
+   ],
+   "visibility": "public",
+   "description": "Open Questions: a tenant system running on Ultrastable.",
+   "why": "its own repository holds the code and the platform deploys its Worker from main (doctrine/topology.json); live and answering /health, so the row is own-repo (FLOW-AUDIT-1, 2026-11-28: as planned it was outside the deploy watcher and the live Worker lagged main by over a day)",
+   "vendor": {
+    "seed/worker/src/contract.js": "vendor/ultrastable/contract.js",
+    "seed/worker/src/promoqueue.js": "vendor/ultrastable/promoqueue.js",
+    "doctrine/tenant-standard.json": "vendor/ultrastable/tenant-standard.json",
+    "foundation/tenantstd.py": "vendor/ultrastable/tools/tenantstd.py",
+    "workers/tools/vendor_sync.mjs": "vendor/ultrastable/tools/vendor_sync.mjs",
+    "seed/scripts/repoconform.py": "vendor/ultrastable/tools/repoconform.py",
+    "seed/scripts/surfaces.py": "vendor/ultrastable/tools/surfaces.py",
+    "seed/scripts/deprot.py": "vendor/ultrastable/tools/deprot.py",
+    "seed/autonomy/repo-conformance.json": "vendor/ultrastable/autonomy/repo-conformance.json",
+    "seed/standards/system.schema.json": "vendor/ultrastable/standards/system.schema.json",
+    "doctrine/tenant-repos.json": "vendor/ultrastable/doctrine/tenant-repos.json",
+    "doctrine/topology.json": "vendor/ultrastable/doctrine/topology.json"
+   },
+   "scaffold": {
+    "beat_hours": 168,
+    "noun": "open questions"
+   },
+   "worker": "ultrastable-open-questions",
+   "sandbox": {
+    "stores": [
+     "ultrastable-open-questions"
+    ],
+    "secrets": [],
+    "budget": {
+     "requests_per_day": 20000,
+     "d1_reads_per_day": 200000,
+     "ai_neurons_per_day": 1
+    }
+   },
+   "gh_only": {
+    "workflow": "loop.yml",
+    "max_gap_hours": 7
+   }
+  },
+  "spinoffs": {
+   "repo": "ultrastable/spinoffs",
+   "state": "retired",
+   "source": "instances/spinoffs",
+   "why": "the eight generated *.ultrastable.app apps shared one Worker and one D1 (ultrastable-spinoffs); all eight are retired (spinoffs/registry.json). A new spinoff launches as its own tenant repository; the check fails when a spinoff app is live again."
+  }
+ },
+ "visitor_apps": {
+  "_doc": "LAUNCH-PATH-1: an idea typed at ultrastable.io by someone with no code agent. Its launch record lives in the site's store (site/graduate.js); deploy/launch-apps.mjs (run daily by tenant-repos.yml) deploys its own system, creates its repository from the template, files the owner's requests there and invites the owner on request. Visitor apps have no folder under instances/: their manifest is generated from the idea.",
+  "template": "ultrastable/seed",
+  "repo_prefix": "app-",
+  "visibility": "public",
+  "_visibility": "REPO-STANDARD-1: an app repository is made from the seed template and carries its workflows; a private repository with workflows is billed for Actions minutes, so it is public (seed/worker/src/apprepos.js ensureAppRepo)",
+  "base_manifest": "instances/second-tenant/instance.json",
+  "usd_per_month": 5,
+  "max_apps": 20,
+  "max_deploys_per_run": 2,
+  "full_stack_hours": 48
+ }
+}
