@@ -1,0 +1,11 @@
+{
+ "every_hours": 168,
+ "count": 1,
+ "beats": [
+  {
+   "at": "2026-12-05T11:49:50.663Z",
+   "entries": 20,
+   "note": "entries seen; the source re-read step is not built yet"
+  }
+ ]
+}
